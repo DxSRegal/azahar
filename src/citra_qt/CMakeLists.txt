@@ -138,6 +138,10 @@ add_library(citra_qt STATIC EXCLUDE_FROM_ALL
     loading_screen.h
     loading_screen.ui
     main.ui
+    mod_installer.cpp
+    mod_installer.h
+    mod_installer_core.cpp
+    mod_installer_core.h
     movie/movie_play_dialog.cpp
     movie/movie_play_dialog.h
     movie/movie_play_dialog.ui

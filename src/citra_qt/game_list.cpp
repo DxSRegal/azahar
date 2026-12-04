@@ -34,6 +34,7 @@
 #include "citra_qt/game_list.h"
 #include "citra_qt/game_list_p.h"
 #include "citra_qt/game_list_worker.h"
+#include "citra_qt/mod_installer.h"
 #include "citra_qt/uisettings.h"
 #include "common/common_paths.h"
 #include "common/file_util.h"
@@ -733,6 +734,8 @@ void GameList::AddGamePopup(QMenu& context_menu, const QString& path, const QStr
     QAction* open_texture_load_location = open_menu->addAction(tr("Custom Texture Location"));
     QAction* open_mods_location = open_menu->addAction(tr("Mods Location"));
 
+    QAction* install_mod = context_menu.addAction(tr("Install Mod or Texture Pack..."));
+
     QAction* dump_romfs = context_menu.addAction(tr("Dump RomFS"));
 
     QMenu* shader_menu = context_menu.addMenu(tr("Disk Shader Cache"));
@@ -825,6 +828,7 @@ void GameList::AddGamePopup(QMenu& context_menu, const QString& path, const QStr
     open_texture_dump_location->setEnabled(is_application);
     open_texture_load_location->setEnabled(is_application);
     open_mods_location->setEnabled(is_application);
+    install_mod->setEnabled(is_application);
     dump_romfs->setEnabled(is_application);
 
 #ifdef ENABLE_OPENGL
@@ -884,6 +888,8 @@ void GameList::AddGamePopup(QMenu& context_menu, const QString& path, const QStr
             emit OpenFolderRequested(program_id, GameListOpenTarget::MODS);
         }
     });
+    connect(install_mod, &QAction::triggered, this,
+            [this, program_id] { ModInstaller::RunDialog(this, program_id); });
     connect(open_dlc_location, &QAction::triggered, this, [this, program_id] {
         const u64 trimmed_id = program_id & 0xFFFFFFF;
         const std::string dlc_path =
